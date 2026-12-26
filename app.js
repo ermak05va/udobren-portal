@@ -84,9 +84,9 @@ function tile(i) {
     "</button>"
   );
 }
-let headings = ["Мои заявки", "Избранное", "Частые заявки", "Фото", "Заметки"];
+let headings = ["Мои заявки", "Избранное", "Частые заявки", "Фото", "Заметки", "Грибница связей"];
 if (!state.layout) {
-  state.layout = [0, 1, 2, 3, 4];
+  state.layout = [0, 1, 2, 3, 4, 5];
   state.hidden.push(3, 4);
 }
 function draw() {
@@ -108,7 +108,7 @@ function draw() {
   ];
   cards.push(
     '<label><input type=file accept="image/*" id=photoFile><img id=photo alt=""></label>',
-    '<textarea aria-label="Заметки" id=notes></textarea>',
+    '<textarea aria-label="Заметки" id=notes></textarea>', socialWidget(),
   );
   $("grid").innerHTML = state.layout
     .filter((i) => !state.hidden.includes(i))
@@ -130,7 +130,7 @@ function draw() {
   let grid = $("grid");
   window.linkTickets?.();
   grid.style.gridTemplateColumns =
-    grid.children.length === 3 &&
+    (grid.children.length === 3 || grid.children.length === 4) &&
     state.hidden.includes(3) &&
     state.hidden.includes(4)
       ? state.layout
@@ -153,7 +153,7 @@ function draw() {
         try {
           demoState.photo = reader.result;
         } catch {
-          alert("Фото слишком большое для сохранения");
+          flashResult("Фото слишком большое для сохранения");
         }
       };
       reader.readAsDataURL(file);
@@ -180,7 +180,7 @@ function renderSettings() {
         let on = !draft.hidden.includes(i);
         return (
           `<section draggable="true" ondragstart="drag=${j}" ondragover="event.preventDefault()" ondrop="event.preventDefault();moveWidget(drag,${j})">
-<div class="switchrow"><button class="grip" aria-label="Переместить стрелками вверх и вниз" onkeydown="if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();let n=Math.max(0,Math.min(4,${j}+(event.key==='ArrowUp'?-1:1)));moveWidget(${j},n);document.querySelectorAll('.grip')[n].focus()}"><svg width="18" height="24" fill="#617691">${[4, 12, 20].map((y) => [5, 13].map((x) => '<circle cx="' + x + '" cy="' + y + '" r="1.8"/>').join("")).join("")}</svg></button>${headings[i]}
+<div class="switchrow"><button class="grip" aria-label="Переместить стрелками вверх и вниз" onkeydown="if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();let n=Math.max(0,Math.min(draft.layout.length-1,${j}+(event.key==='ArrowUp'?-1:1)));moveWidget(${j},n);document.querySelectorAll('.grip')[n].focus()}"><svg width="18" height="24" fill="#617691">${[4, 12, 20].map((y) => [5, 13].map((x) => '<circle cx="' + x + '" cy="' + y + '" r="1.8"/>').join("")).join("")}</svg></button>${headings[i]}
 <button class="switch" role=switch aria-label="${headings[i]}" aria-checked="${on}" onclick="flip(${i})"></button></div>` +
           (i === 1 && on
             ? '<div class="saved">' +
@@ -219,35 +219,17 @@ function pickService() {
       .join("") + '<button onclick="renderSettings()">Назад</button>';
 }
 function createTicket(i, description, details) {
+  ticketContacts.set(25450040+state.tickets.length-2,[employee.name,employee.department,employee.email,employee.phone].filter(Boolean).join(" · "));
   state.tickets.unshift([i, 0, description, details, new Date().toLocaleDateString("ru-RU")]);
   draw();
   $("q").value = "";
   return 25450040 + state.tickets.length - 3;
 }
 function order(i, d = "") {
-  popup(
-    services[i],
-    '<label>Описание<input id=desc></label><label>Уточните детали или место работы<input id=details placeholder="Например, кабинет 204"></label><button class=primary id=submit>Отправить заявку</button>',
-  );
-  if (!page.hidden && i < tags.length) {
-    const favorite = document.createElement('button');
-    favorite.className = 'serviceFavorite';
-    function refreshFavorite() {
-      const saved = state.fav.includes(i);
-      favorite.setAttribute('aria-pressed', saved);
-      favorite.innerHTML = star(saved, 24) + (saved ? 'В избранном' : 'Добавить в избранное');
-    }
-    refreshFavorite();
-    favorite.onclick = () => { toggleFav(i); refreshFavorite(); };
-    content.prepend(favorite);
-  }
-  $("desc").value = d || services[i];
-  $("submit").onclick = () => {
-    createTicket(i, $("desc").value, $("details").value);
-    popup(
-      "Заявка отправлена",
-      '<p>Статус можно проверить в разделе «Мои заявки».</p><button class=primary onclick="historyList()">Мои заявки</button>',
-    );
-  };
+  const sent=number=>{modal.close();flashResult('Заявка № '+number+' отправлена','Мои заявки ↗',historyList)};
+  popup(services[i],'');
+  const card=printerForm(i,d);
+  content.append(card);updateStars();
+  $('submit').onclick=()=>{const number=card.submitTicket();if(number)sent(number)};
 }
 draw();

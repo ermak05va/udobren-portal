@@ -33,7 +33,9 @@ $('matches').innerHTML=list.map(i=>'<div class="service"><button class="saveStar
 }
 function toggleFav(i){
 let old=state.fav,was=old.includes(i);state.fav=was?old.filter(v=>v!==i):[...old,i];draw();renderCatalog();
-if(!was)completeQuest(1);else dismiss();let box=$('feedback');box.hidden=false;box.innerHTML=(was?'Удалено из избранного':'Добавлено в избранное')+' <button>Отменить</button>';box.querySelector('button').onclick=()=>{state.fav=old;draw();renderCatalog();box.hidden=true};clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,4500)
+updateStars();
+if(!was)completeQuest(1);
+flashResult(was?'Удалено из избранного':'Добавлено в избранное')
 }
 query.oninput=renderCatalog;
 $('goSearch').onclick=()=>{renderCatalog();query.focus()};

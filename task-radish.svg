@@ -1,0 +1,14 @@
+<svg width="130" height="146" viewBox="-775 -396.433 790.368 897.071" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="385.447" cy="322.439" rx="234.161" ry="217.559" transform="translate(92.73 123.82) rotate(-147) scale(1 -1)" fill="#103DDA" />
+                    <path d="M392.599-23.834C331.141-328.271 13.614-411.534 3.371-258.016Q5.932-182.558 151.891-179.955C-17.115-156.537 41.783 2.185 218.471-117.508 126.286 9.991 197.986 85.45 392.599-23.834Z" transform="translate(-3.29 0) rotate(180) scale(1 -1)" fill="#BDDF14" />
+                    <path d="M392.599-23.834C379.795-312.658 669.154-463.575 751.097-351.688Q792.067-252.811 559.044-237.2C784.388-229.394 735.733-62.865 538.559-148.732 638.425-31.642 505.269-57.662 392.599-23.834Z" transform="translate(-3.29 0) rotate(180) scale(1 -1)" fill="#BDDF14" />
+                    <g transform="translate(-198.29 183) rotate(-163) scale(1 -1)">
+                      <ellipse cx="274.355" cy="-14.377" rx="30.771" ry="46.774" fill="#FFFFFF" />
+                      <ellipse cx="287.246" cy="-30.025" rx="16.924" ry="25.985" fill="#17264D" />
+                      <ellipse cx="351.282" cy="-14.722" rx="30.771" ry="46.774" fill="#FFFFFF" />
+                      <ellipse cx="364.173" cy="-30.372" rx="16.924" ry="25.985" fill="#17264D" />
+                    </g>
+                    <ellipse cx="396.115" cy="210.241" rx="54.184" ry="92.99" transform="translate(-254.69 -26.23) rotate(137) scale(1 -1)" fill="#FFFFFF" />
+                    <ellipse cx="401.54" cy="215.697" rx="43.863" ry="85.24" transform="translate(-257.01 -26.11) rotate(137) scale(1 -1)" fill="#103DDA" />
+                    <ellipse cx="554.188" cy="82.815" rx="41.283" ry="77.493" transform="translate(-264.71 -87.67) rotate(137) scale(1 -1)" fill="#103DDA" />
+                  </svg>

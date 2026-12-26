@@ -1,10 +1,10 @@
 :root {
-  --ink: #304b91;
-  --blue: #1348cf;
-  --lime: #daff97;
-  --bg: #f4f6f8;
-  --peach: #ffc27b;
-  --round: 32px;
+  --ink: var(--color-ds-ink);
+  --blue: var(--color-ds-blue);
+  --lime: var(--color-ds-lime);
+  --bg: var(--color-ds-page);
+  --peach: var(--color-ds-peach);
+  --round: var(--radius-ds-32);
 }
 
 * {
@@ -12,8 +12,8 @@
 }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background:var(--bg);
+  color:var(--ink);
   font:
     500 clamp(15px, 1.24vw, 19px) Inter,
     Arial,
@@ -21,29 +21,29 @@ body {
 }
 button,
 input {
-  color: inherit;
+  color:inherit;
   font: inherit;
-  border: none;
-  background: transparent;
+  border:none;
+  background:transparent;
 }
 button {
   cursor: pointer;
   transition: 0.18s;
-  font-weight: 600;
+  font-weight: var(--font-weight-ds-600);
 }
 button:hover {
-  color: var(--blue);
-  background: #e6eeff;
+  color:var(--blue);
+  background:var(--color-ds-blue-soft);
 }
 button:active {
   transform: scale(0.96);
 }
 :focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
+  outline:3px solid var(--blue);
+  outline-offset:3px;
 }
 header {
-  background: white;
+  background:var(--color-ds-white);
 }
 nav,
 main {
@@ -68,32 +68,32 @@ nav {
   font-size: clamp(20px, 2vw, 32px);
   letter-spacing: -1.6px;
   font-weight: 950;
-  color: var(--blue);
+  color:var(--blue);
 }
 .logo i {
   font-style: normal;
-  color: #00834c;
+  color:var(--color-ds-green);
 }
 .links {
   gap: 4px;
 }
 button {
-  border-radius: 50px;
+  border-radius:50px;
   padding: 12px 18px;
 }
 .primary,
 .primary:hover {
-  color: white;
-  background: var(--blue);
+  color:var(--color-ds-white);
+  background:var(--blue);
 }
 .primary:hover {
-  background: #0a299b;
+  background:var(--color-ds-blue-hover);
 }
 .me {
-  background: #e1ebff;
-  color: var(--blue);
+  background:var(--color-ds-blue-soft);
+  color:var(--blue);
   padding: 14px;
-  border-radius: 50%;
+  border-radius:50%;
 }
 
 .hero {
@@ -113,8 +113,8 @@ button {
 small {
   letter-spacing: 0.16em;
   font-size: 0.75em;
-  font-weight: 750;
-  color: var(--blue);
+  font-weight: var(--font-weight-ds-700);
+  color:var(--blue);
 }
 h1 {
   font-size: clamp(42px, 5.15vw, 78px);
@@ -126,32 +126,32 @@ form {
   position: relative;
   margin: auto;
   width: min(63%, 854px);
-  background: white;
-  border-radius: 60px;
+  background:var(--color-ds-white);
+  border-radius:60px;
   padding: 13px 15px 13px 32px;
   gap: 14px;
 }
 form:focus-within {
-  box-shadow: 0 0 0 2px var(--blue);
+  box-shadow:0 0 0 2px var(--blue);
 }
 input {
   flex: 1;
   min-width: 0;
   font-size: 1.16em;
-  outline: 0 !important;
+  outline:0 !important;
 }
 input::placeholder {
-  color: #304b91bf;
+  color:var(--color-ds-ink);
 }
 .send {
-  background: var(--lime);
-  font-size: 32px;
+  background:var(--lime);
+  font-size: var(--text-ds-section);
   width: 60px;
   height: 60px;
   padding: 0;
 }
 .send:hover {
-  background: #caff74;
+  background:var(--color-ds-lime-hover);
 }
 .bob {
   width: 19%;
@@ -192,11 +192,11 @@ input::placeholder {
 .tools button,
 .mini {
   font-size: 0.88em;
-  color: var(--blue);
+  color:var(--blue);
   padding: 9px 14px;
 }
 .mini {
-  background: var(--bg);
+  background:var(--bg);
 }
 
 .grid {
@@ -207,8 +207,8 @@ input::placeholder {
 }
 article,
 dialog {
-  background: white;
-  border-radius: var(--round);
+  background:var(--color-ds-white);
+  border-radius:var(--round);
   padding: clamp(20px, 2vw, 32px);
   min-width: 0;
 }
@@ -221,7 +221,7 @@ h2 {
   margin-bottom: 20px;
 }
 .row {
-  border-top: 1px solid #dfe5ef;
+  border-top:1px solid var(--color-ds-line);
   padding: 20px 0;
   gap: 8px;
   min-height: 83px;
@@ -231,14 +231,14 @@ h2 {
   font-size: 0.85em;
 }
 .row strong {
-  font-weight: 600;
+  font-weight: var(--font-weight-ds-600);
   letter-spacing: -0.025em;
 }
 .status {
   padding: 9px 12px;
-  border-radius: 9px;
+  border-radius:9px;
   font-size: 0.84em;
-  font-weight: 600;
+  font-weight: var(--font-weight-ds-600);
   white-space: nowrap;
 }
 .tiles {
@@ -247,7 +247,7 @@ h2 {
   gap: 8px;
 }
 .tiles button {
-  border-radius: 22px;
+  border-radius:22px;
   padding: 13px 0;
   font-size: 0.95em;
 }
@@ -256,16 +256,16 @@ h2 {
   margin: 0 auto 12px;
   width: 56px;
   height: 56px;
-  color: var(--blue);
+  color:var(--blue);
 }
 dialog {
   width: min(550px, 94vw);
-  color: var(--ink);
-  border: 0;
+  color:var(--ink);
+  border:0;
   max-height: 85dvh;
 }
 dialog::backdrop {
-  background: #09182955;
+  background:var(--color-ds-overlay);
 }
 dialog[open] {
   animation: enter 0.2s ease-out;
@@ -285,15 +285,15 @@ dialog button {
 dialog input {
   width: 100%;
   padding: 15px;
-  border-radius: 16px;
-  background: var(--bg);
+  border-radius:16px;
+  background:var(--bg);
   margin: 6px 0 15px;
 }
 dialog input:focus {
-  box-shadow: 0 0 0 2px var(--blue);
+  box-shadow:0 0 0 2px var(--blue);
 }
 .answer {
-  border-left: 3px solid var(--blue);
+  border-left:3px solid var(--blue);
   padding-left: 16px;
 }
 .intro {
@@ -344,7 +344,7 @@ dialog input:focus {
     font-size: 0;
   }
   .me {
-    font-size: 15px;
+    font-size: var(--text-ds-label);
   }
   .bob {
     left: -11%;
@@ -362,7 +362,7 @@ dialog input:focus {
     overflow: auto;
     white-space: nowrap;
     width: 100%;
-    font-size: 14px;
+    font-size: var(--text-ds-caption);
   }
   .grid {
     display: flex;
@@ -389,7 +389,7 @@ dialog input:focus {
     left: 3%;
   }
   .hint {
-    font-size: 13px;
+    font-size: var(--text-ds-caption);
     margin: 14px auto;
     width: 85%;
   }
@@ -398,14 +398,14 @@ dialog input:focus {
     height: 44px;
   }
   input {
-    font-size: 16px;
+    font-size: var(--text-ds-label);
   }
   .row {
     min-height: 66px;
     padding: 12px 0;
   }
   .status {
-    font-size: 12px;
+    font-size: var(--text-ds-caption);
     padding: 8px;
   }
   .tools {
@@ -426,7 +426,7 @@ dialog input:focus {
 small,
 .tiles svg,
 .tools button {
-  color: var(--ink);
+  color:var(--ink);
 }
 button svg {
   vertical-align: middle;
@@ -481,7 +481,7 @@ button svg {
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 :root {
-  --blue: #103dda;
+  --blue: var(--color-ds-blue);
 }
 .canvas {
   max-width: 1600px;
@@ -499,15 +499,15 @@ button svg {
   gap: 12px;
 }
 .me {
-  color: var(--blue);
-  font-weight: 600;
+  color:var(--blue);
+  font-weight: var(--font-weight-ds-600);
 }
 .tools button {
-  color: #304b91bf;
+  color:var(--color-ds-ink);
 }
 .grid .mini {
-  background: transparent;
-  color: inherit;
+  background:transparent;
+  color:inherit;
 }
 .grid .row button {
   padding: 0;
@@ -516,13 +516,13 @@ button svg {
   display: block;
 }
 .tiles button {
-  font-weight: 550;
+  font-weight: var(--font-weight-ds-500);
 }
 .grid .row strong {
-  font-weight: 550;
+  font-weight: var(--font-weight-ds-500);
 }
 .status {
-  font-weight: 650;
+  font-weight: var(--font-weight-ds-600);
 }
 @media (min-width: 1051px) {
   /* Все размеры в единицах исходного фрейма 1440 */
@@ -542,7 +542,7 @@ button svg {
   }
   nav {
     height: calc(100 * var(--u));
-    font-size: calc(17 * var(--u));
+    font-size: calc(var(--scale-ds-body) * var(--u));
     padding: 0 0 0 3.125%;
     justify-content: start;
   }
@@ -576,7 +576,7 @@ button svg {
     position: absolute;
     left: 80.62%;
     gap: calc(12 * var(--u));
-    font-weight: 550;
+    font-weight: var(--font-weight-ds-500);
     white-space: nowrap;
   }
   .user svg:first-child {
@@ -597,7 +597,7 @@ button svg {
     position: relative;
   }
   .art {
-    border-radius: calc(40 * var(--u));
+    border-radius:calc(40 * var(--u));
   }
   .hero small,
   h1,
@@ -609,12 +609,12 @@ button svg {
   }
   .hero small {
     top: 12.5%;
-    font: 700 calc(15 * var(--u))/1.267 Inter;
+    font: var(--font-weight-ds-700) calc(var(--scale-ds-label) * var(--u))/1.267 Inter;
     letter-spacing: calc(2 * var(--u));
   }
   h1 {
     top: 21.32%;
-    font: 700 calc(74 * var(--u))/1.257 Inter;
+    font: var(--font-weight-ds-700) calc(var(--scale-ds-hero) * var(--u))/1.257 Inter;
     letter-spacing: calc(-3.2 * var(--u));
   }
   #ask {
@@ -630,7 +630,7 @@ button svg {
     width: 3.56%;
   }
   #q {
-    font: 500 calc(22 * var(--u))/1.273 Inter;
+    font: var(--font-weight-ds-500) calc(var(--scale-ds-card) * var(--u))/1.273 Inter;
     letter-spacing: calc(-0.3 * var(--u));
     padding: 0;
   }
@@ -649,7 +649,7 @@ button svg {
   }
   .hint {
     top: 80.64%;
-    font: 500 calc(18 * var(--u))/1.278 Inter;
+    font: var(--font-weight-ds-500) calc(var(--scale-ds-body) * var(--u))/1.278 Inter;
     letter-spacing: calc(-0.3 * var(--u));
   }
   .tools {
@@ -662,7 +662,7 @@ button svg {
   }
   .tools button {
     padding: 0;
-    font: 550 calc(18 * var(--u))/1.222 Inter;
+    font: var(--font-weight-ds-550) calc(var(--scale-ds-body) * var(--u))/1.222 Inter;
     letter-spacing: -0.03em;
   }
   .tools svg {
@@ -676,7 +676,7 @@ button svg {
   }
   .grid article {
     padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(12 * var(--u));
-    border-radius: calc(32 * var(--u));
+    border-radius:calc(32 * var(--u));
     min-height: calc(396 * var(--u));
   }
   .grid article:first-child {
@@ -691,7 +691,7 @@ button svg {
     letter-spacing: -0.03em;
   }
   .grid .mini {
-    font-size: calc(18 * var(--u));
+    font-size: calc(var(--scale-ds-body) * var(--u));
     letter-spacing: -0.03em;
     padding: 0 calc(8 * var(--u));
   }
@@ -699,18 +699,18 @@ button svg {
     padding: 0;
     min-height: calc(92 * var(--u));
     gap: 4px;
-    font-size: calc(23 * var(--u));
-    border-color: #dce2e9;
+    font-size: calc(var(--scale-ds-card) * var(--u));
+    border-color:var(--color-ds-line);
   }
   .grid .row strong {
     letter-spacing: -0.03em;
     line-height: 1.22;
   }
   .grid .status {
-    font-size: calc(16 * var(--u));
+    font-size: calc(var(--scale-ds-label) * var(--u));
     line-height: 1.25;
     letter-spacing: -0.03em;
-    border-radius: calc(9 * var(--u));
+    border-radius:calc(9 * var(--u));
     padding: calc(8 * var(--u)) calc(13 * var(--u));
   }
   .widget-1 .head {
@@ -722,7 +722,7 @@ button svg {
   .tiles button {
     padding: 0;
     height: calc(97 * var(--u));
-    font-size: calc(19 * var(--u));
+    font-size: calc(var(--scale-ds-body) * var(--u));
     letter-spacing: -0.03em;
   }
   .tiles svg {
@@ -731,7 +731,7 @@ button svg {
     height: calc(62 * var(--u));
   }
   .grid .widget-2 .row {
-    font-size: calc(30 * var(--u));
+    font-size: calc(var(--scale-ds-section) * var(--u));
   }
   .widget-2 svg {
     width: calc(30 * var(--u));
@@ -759,34 +759,34 @@ button svg {
 .custom {
   width: min(752px, 96vw);
   max-height: 96dvh;
-  border-radius: 34px;
+  border-radius:34px;
   padding: 38px 44px 44px;
   letter-spacing: -0.03em;
 }
 .custom::backdrop {
-  background: #0114354d;
+  background:var(--color-ds-overlay);
 }
 .custom .head {
   margin: 0;
   height: 49px;
 }
 .custom h2 {
-  font-size: 40px;
+  font-size: var(--text-ds-page);
 }
 .custom p {
-  font-size: 20px;
-  font-weight: 450;
-  color: #304b91bf;
+  font-size: var(--text-ds-control);
+  font-weight: var(--font-weight-ds-400);
+  color:var(--color-ds-ink);
   line-height: 25px;
   margin: 12px 0 31px;
 }
 .custom section,
 .custom footer {
-  border-top: 1px solid #dce2e9;
+  border-top:1px solid var(--color-ds-line);
 }
 .custom button {
   margin: 0;
-  border-radius: 0;
+  border-radius:0;
   padding: 0;
   letter-spacing: inherit;
 }
@@ -798,8 +798,8 @@ button svg {
 }
 .switchrow {
   height: 75px;
-  font-weight: 600;
-  font-size: 23px;
+  font-weight: var(--font-weight-ds-600);
+  font-size: var(--text-ds-card);
   gap: 24px;
 }
 .custom .grip {
@@ -809,28 +809,28 @@ button svg {
   margin-left: auto;
   width: 54px;
   height: 32px;
-  border-radius: 17px;
-  background: #ccd5e0;
+  border-radius:17px;
+  background:var(--color-ds-line);
   padding: 4px;
 }
 .switch:before {
   content: "";
   display: block;
-  background: white;
+  background:var(--color-ds-white);
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius:50%;
   transition: 0.15s;
 }
 .custom .switch[aria-checked="true"] {
-  background: var(--blue);
+  background:var(--blue);
 }
 .switch[aria-checked="true"]:before {
   transform: translateX(22px);
 }
 .saved {
   margin: 0 0 0 42px;
-  font-size: 19px;
+  font-size: var(--text-ds-body);
 }
 .saved div {
   height: 45px;
@@ -839,23 +839,23 @@ button svg {
 }
 .saved div button {
   margin-left: auto;
-  font-size: 24px;
-  font-weight: 400;
+  font-size: var(--text-ds-card);
+  font-weight: var(--font-weight-ds-400);
 }
 .saved > button {
   height: 56px;
-  color: var(--blue);
+  color:var(--blue);
 }
 .custom footer {
   padding-top: 44px;
   margin-top: 5px;
   justify-content: space-between;
-  font-size: 19px;
+  font-size: var(--text-ds-body);
 }
 .custom footer .primary {
   width: 215px;
   height: 58px;
-  border-radius: 29px;
+  border-radius:29px;
 }
 #notes,
 #photo {
@@ -866,8 +866,8 @@ button svg {
 #notes {
   height: 200px;
   font: inherit;
-  color: inherit;
-  border: 0;
+  color:inherit;
+  border:0;
 }
 @media (max-width: 1050px) {
   .grid {
@@ -879,14 +879,14 @@ button svg {
     padding: 24px 18px;
   }
   .custom h2 {
-    font-size: 26px;
+    font-size: var(--text-ds-card);
   }
   .custom p,
   .saved {
-    font-size: 16px;
+    font-size: var(--text-ds-label);
   }
   .switchrow {
-    font-size: 17px;
+    font-size: var(--text-ds-body);
     gap: 10px;
   }
   .custom footer .primary {
@@ -896,3 +896,7 @@ button svg {
     margin-left: 26px;
   }
 }
+
+/* Keep the active and hovered navigation labels legible on blue. */
+.links button:is(.primary,:hover,:focus-visible){background:var(--color-ds-blue);color:var(--color-ds-white)}
+.links button.primary:hover{background:var(--color-ds-blue-hover)}
