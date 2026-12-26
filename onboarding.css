@@ -9,23 +9,23 @@
 @keyframes radishPeekBelow{from{transform:translateY(-38px);opacity:.2}to{transform:translateY(-12px);opacity:1}}
 @keyframes radishPeek{from{transform:translateY(30px);opacity:.2}to{transform:translateY(3px);opacity:1}}
 @media(prefers-reduced-motion:reduce){#tourMascot.peek img{animation:none}}
-#radishTour{position:fixed;z-index:9002;width:min(326px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--color-ds-white,#fff);color:var(--color-ds-ink,#304B91);border:1px solid #E1E7EF;border-radius:22px;padding:17px 18px 19px;box-shadow:0 8px 26px rgba(24,49,115,.16);font-family:Inter,system-ui;box-sizing:border-box}
+#radishTour{position:fixed;z-index:9002;width:min(326px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--color-ds-white,#fff);color:var(--color-ds-ink,#304B91);border:1px solid #E1E7EF;border-radius:22px;padding:17px 18px 19px;box-shadow:0 8px 26px rgba(24,49,115,.16);box-sizing:border-box}
 #radishTour[hidden],#tourSpotlight[hidden],#tourMascot[hidden],#tourResume[hidden],#radishTour .tourActions[hidden]{display:none!important}
 #radishTour .tourTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#tourCount{font-size:14px;line-height:20px;font-weight:600;color:#304B91}
-#radishTour h2{font-size:21px;line-height:26px;font-weight:700;letter-spacing:-.3px;margin:9px 0 7px;color:#304B91}
-#radishTour p{font-size:18px;line-height:25px;margin:0;font-weight:400;color:#304B91}
+#tourCount{font:var(--type-ds-metadata-font);letter-spacing:var(--type-ds-metadata-tracking);color:#304B91}
+#radishTour h2{font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);margin:9px 0 7px;color:#304B91}
+#radishTour p{font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);margin:0;color:#304B91}
 #radishTour .tourClose{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:50%;background:#F2F4F6;border:0;padding:0;color:#304B91;font-size:23px}
 #radishTour .tourActions{display:flex;align-items:center;margin-top:14px}
-#radishTour .tourNext{background:#1348CF;color:#fff;flex:1;border:0;border-radius:28px;padding:10px 15px;font-size:17px;font-weight:600;line-height:23px;min-width:0}
+#radishTour .tourNext{background:#1348CF;color:#fff;flex:1;border:0;border-radius:28px;padding:10px 15px;font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking);min-width:0}
 #radishTour .tourNext:hover{background:#0A37B5;color:white}
-#tourResume{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:10px;border:0;border-radius:32px;background:#DAFF97;color:#304B91;padding:10px 15px;font:600 16px/24px Inter,system-ui;box-shadow:0 6px 24px rgba(24,49,115,.16)}
+#tourResume{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:10px;border:0;border-radius:32px;background:#DAFF97;color:#304B91;padding:10px 15px;font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking);box-shadow:0 6px 24px rgba(24,49,115,.16)}
 #tourResume img{height:40px;width:40px;object-fit:contain}
-.introEntry,.introPlant{display:block;width:fit-content;margin:12px auto 0;background:#DAFF97!important;color:#304B91!important;font:600 18px/24px Inter,system-ui;padding:13px 22px;border-radius:28px;border:0}
+.introEntry,.introPlant{display:block;width:fit-content;margin:12px auto 0;background:#DAFF97!important;color:#304B91!important;font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking);padding:13px 22px;border-radius:28px;border:0}
 #taskDialog .introEntry,#taskDialog .introPlant{margin:4px 0 0}
 #taskDialog .introPlant{background:#1348CF!important;color:white!important;outline:3px solid #B5E830;outline-offset:3px;box-shadow:0 0 0 8px rgba(181,232,48,.20);margin:36px 0 6px;position:relative}
 #taskDialog .introPlant::before{content:"";position:absolute;right:9px;bottom:calc(100% + 4px);width:53px;height:40px;background:url("task-radish.svg") center top/53px auto no-repeat;pointer-events:none;z-index:0}
-@media(max-width:600px){#radishTour{padding:14px;border-radius:18px}#radishTour h2{font-size:20px;line-height:24px}#radishTour p{font-size:16px;line-height:22px}#tourMascot{width:58px;height:53px}#tourMascot img{width:58px;height:68px}}
+@media(max-width:600px){#radishTour{padding:14px;border-radius:18px}#radishTour h2{}#radishTour p{}#tourMascot{width:58px;height:53px}#tourMascot img{width:58px;height:68px}}
 
 /* Navigation stays in place. Fit the original character above its real outline. */
 #tourMascot.menuPeek{height:var(--menu-peek-h);width:var(--menu-peek-w);filter:none}

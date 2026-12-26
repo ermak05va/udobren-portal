@@ -1,6 +1,6 @@
 # уДОБРен — design system
 
-Source of truth: `tokens.css` (в исходниках ChatGPT Sites: `dist/tokens.css`). The Paper page **UI Kit · уДОБРен** documents the foundations, component states, product patterns and illustration palette.
+Source of truth: `tokens.css` для цветов и геометрии, `typography.css` для типографики (в ChatGPT Sites — внутри `dist/`). The Paper page **UI Kit · уДОБРен** documents the foundations, component states, product patterns and illustration palette.
 
 ## Color
 - `color-ds-ink`: text; `color-ds-white`: surface / inverse text.
@@ -9,9 +9,24 @@ Source of truth: `tokens.css` (в исходниках ChatGPT Sites: `dist/toke
 - `color-ds-page`, `color-ds-line`, `color-ds-disabled`: neutral roles. Error has its own token.
 - Use `color-art-*` exclusively for illustrations. The original SVG artwork retains its original fills and strokes.
 
-## Typography
-Inter, four content weights (400/500/600/700). Fixed sizes: 14 (caption), 16 (label), 18 (body), 20 (large control), 24 (card), 32 (section), 48 (page), 64 (hero), 104 (metric), 160 (rank only).
-Responsive clamp expressions, line-height and exact positioning are retained for the existing prototype.
+## Typography — утверждённая система Paper, 26.12.2026
+
+[Макет Paper](https://app.paper.design/file/01MAEH4PS8A2QBA3YB4AXM4B1D/Pc6/cJ3L). Источник кода: [typography.css](typography.css). Все роли используют Inter, system-ui.
+
+| Роль | CSS-класс | Размер / строка, px | Вес | Трекинг |
+|---|---|---:|---:|---:|
+| Главный экран | `ds-type-hero` | 64 / 77 | 700 | -0.045em |
+| Заголовок страницы | `ds-type-page` | 48 / 58 | 700 | -0.045em |
+| Заголовок раздела | `ds-type-section` | 32 / 40 | 700 | -0.045em |
+| Название карточки | `ds-type-card` | 24 / 29 | 600 | -0.02em |
+| Подзаголовок | `ds-type-subtitle` | 20 / 24 | 600 | -0.02em |
+| Основной текст | `ds-type-body` | 24 / 32 | 400 | -0.02em |
+| Кнопки и подписи полей | `ds-type-control` | 20 / 24 | 600 | -0.02em |
+| Метаданные | `ds-type-metadata` | 18 / 24 | 400 | -0.02em |
+
+Восемь семантических ролей, семь уникальных комбинаций. Подзаголовок и control совпадают по параметрам, но различаются назначением. Для основного текста и метаданных использованы значения 24 и 18 из подписей Paper, а не прежние алиасы 18 и 14. Новые стили не вводятся.
+
+Для HTML используйте класс, например `class="ds-type-card"`. Для существующих компонентов — `font:var(--type-ds-card-font); letter-spacing:var(--type-ds-card-tracking);`. Не задавайте локальные размеры, вес, интерлиньяж или трекинг. Иконки-глифы и текст оригинальных иллюстраций не являются интерфейсными текстовыми ролями; их оформление сохранено. Исходное масштабирование главной страницы и экранов .frame сохранено.
 
 ## Components and states
 Primary, secondary, outline, text and accent actions; states: default, hover, focus, active, disabled. Statuses communicate meaning through text as well as color. Keep geometry and application behavior unchanged during the token migration.

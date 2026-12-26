@@ -1,0 +1,87 @@
+/* Approved Paper typography — 2026-12-26. 8 semantic roles, 7 distinct signatures.
+   Values are the labeled scale in Paper. No extra text roles. */
+:root {
+  --font-ds-family: "Inter", system-ui;
+  --type-ds-unit: 1px;
+  /* Главный экран */
+  --type-ds-hero-size: 64;
+  --type-ds-hero-leading: 77;
+  --type-ds-hero-weight: 700;
+  --type-ds-hero-tracking: -0.045em;
+  --text-ds-hero: calc(var(--type-ds-hero-size) * 1px);
+  /* Заголовок страницы */
+  --type-ds-page-size: 48;
+  --type-ds-page-leading: 58;
+  --type-ds-page-weight: 700;
+  --type-ds-page-tracking: -0.045em;
+  --text-ds-page: calc(var(--type-ds-page-size) * 1px);
+  /* Заголовок раздела */
+  --type-ds-section-size: 32;
+  --type-ds-section-leading: 40;
+  --type-ds-section-weight: 700;
+  --type-ds-section-tracking: -0.045em;
+  --text-ds-section: calc(var(--type-ds-section-size) * 1px);
+  /* Название карточки */
+  --type-ds-card-size: 24;
+  --type-ds-card-leading: 29;
+  --type-ds-card-weight: 600;
+  --type-ds-card-tracking: -0.02em;
+  --text-ds-card: calc(var(--type-ds-card-size) * 1px);
+  /* Подзаголовок */
+  --type-ds-subtitle-size: 20;
+  --type-ds-subtitle-leading: 24;
+  --type-ds-subtitle-weight: 600;
+  --type-ds-subtitle-tracking: -0.02em;
+  --text-ds-subtitle: calc(var(--type-ds-subtitle-size) * 1px);
+  /* Основной текст */
+  --type-ds-body-size: 24;
+  --type-ds-body-leading: 32;
+  --type-ds-body-weight: 400;
+  --type-ds-body-tracking: -0.02em;
+  --text-ds-body: calc(var(--type-ds-body-size) * 1px);
+  /* Кнопки и подписи полей */
+  --type-ds-control-size: 20;
+  --type-ds-control-leading: 24;
+  --type-ds-control-weight: 600;
+  --type-ds-control-tracking: -0.02em;
+  --text-ds-control: calc(var(--type-ds-control-size) * 1px);
+  /* Метаданные */
+  --type-ds-metadata-size: 18;
+  --type-ds-metadata-leading: 24;
+  --type-ds-metadata-weight: 400;
+  --type-ds-metadata-tracking: -0.02em;
+  --text-ds-caption: calc(var(--type-ds-metadata-size) * 1px);
+}
+
+/* Recompute bundles in the pre-existing scaled home sections, not in .frame
+   (the latter already uses its original whole-frame zoom). */
+:root, nav, .hero, .tools, .grid {
+  --type-ds-hero-font: var(--type-ds-hero-weight) calc(var(--type-ds-hero-size) * var(--type-ds-unit)) / calc(var(--type-ds-hero-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-page-font: var(--type-ds-page-weight) calc(var(--type-ds-page-size) * var(--type-ds-unit)) / calc(var(--type-ds-page-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-section-font: var(--type-ds-section-weight) calc(var(--type-ds-section-size) * var(--type-ds-unit)) / calc(var(--type-ds-section-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-card-font: var(--type-ds-card-weight) calc(var(--type-ds-card-size) * var(--type-ds-unit)) / calc(var(--type-ds-card-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-subtitle-font: var(--type-ds-subtitle-weight) calc(var(--type-ds-subtitle-size) * var(--type-ds-unit)) / calc(var(--type-ds-subtitle-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-body-font: var(--type-ds-body-weight) calc(var(--type-ds-body-size) * var(--type-ds-unit)) / calc(var(--type-ds-body-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-control-font: var(--type-ds-control-weight) calc(var(--type-ds-control-size) * var(--type-ds-unit)) / calc(var(--type-ds-control-leading) * var(--type-ds-unit)) var(--font-ds-family);
+  --type-ds-metadata-font: var(--type-ds-metadata-weight) calc(var(--type-ds-metadata-size) * var(--type-ds-unit)) / calc(var(--type-ds-metadata-leading) * var(--type-ds-unit)) var(--font-ds-family);
+}
+@media (min-width: 1051px) {
+  nav, .hero, .tools, .grid { --type-ds-unit: var(--u); }
+}
+
+/* Use these classes for HTML from Paper or for new components. */
+.ds-type-hero { font:var(--type-ds-hero-font);letter-spacing:var(--type-ds-hero-tracking); }
+.ds-type-page { font:var(--type-ds-page-font);letter-spacing:var(--type-ds-page-tracking); }
+.ds-type-section { font:var(--type-ds-section-font);letter-spacing:var(--type-ds-section-tracking); }
+.ds-type-card { font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking); }
+.ds-type-subtitle { font:var(--type-ds-subtitle-font);letter-spacing:var(--type-ds-subtitle-tracking); }
+.ds-type-body { font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking); }
+.ds-type-control { font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking); }
+.ds-type-metadata { font:var(--type-ds-metadata-font);letter-spacing:var(--type-ds-metadata-tracking); }
+
+/* Semantic defaults. Component-specific selectors select an approved role. */
+:where(p,textarea,select,input) { font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking); }
+:where(h3,h4,h5,h6) { font:var(--type-ds-subtitle-font);letter-spacing:var(--type-ds-subtitle-tracking); }
+:where(strong,b) { font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking); }
+:where(label) { font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking); }
+:where(small) { font:var(--type-ds-metadata-font);letter-spacing:var(--type-ds-metadata-tracking); }

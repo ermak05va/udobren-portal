@@ -18,7 +18,6 @@ const gardenDemo=(()=>{
  const feedArt=svg('<path d="M49 15H151L141 48Q194 133 153 182H47Q6 142 59 48Z" fill="#DAFF97"/><path d="M55 46H145" stroke="#304B91" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="115" r="41" fill="#103dda"/><path d="M100 139V111Q72 115 73 91Q98 90 100 107Q109 85 130 91Q130 113 105 112V139Z" fill="#daff97"/>');
  const autoArt=svg('<path d="M101 9C83 44 31 94 31 124A69 69 0 0 0 169 124C169 94 114 43 101 9" fill="#103dda"/><circle cx="103" cy="122" r="45" fill="white"/><path d="M103 94V122L120 134" stroke="#304B91" stroke-width="10" stroke-linecap="round" fill="none"/>');
 
- G(310).style.fontSize=G(231).style.fontSize;
  G(372).innerHTML=feedArt;G(397).innerHTML=autoArt;
  for(const [n,t] of [[383,'Удобрение · 3 шт.'],[391,'30'],[406,'Автополив · 7 дней'],[414,'15']])G(n).textContent=t;
  const guideNode=n=>guide.querySelector('[data-l="'+n+'"]');
