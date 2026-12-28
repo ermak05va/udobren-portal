@@ -115,7 +115,7 @@
 .gardenSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .gardenSteps article{background:none;padding:0;min-width:0;width:100%;max-width:248px;margin:auto auto 0;align-self:start;margin-top:0}
 .gardenSteps h3{font:var(--type-ds-subtitle-font);letter-spacing:var(--type-ds-subtitle-tracking);text-align:center;margin:15px 0 10px}
-.gardenSteps article p{margin:0;text-align:left;font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking)}
+.gardenSteps article p{margin:0;text-align:left;font:var(--type-ds-metadata-font);letter-spacing:var(--type-ds-metadata-tracking)}
 #guide>[data-l="270"]{margin-top:30px}
 .stepArt{width:160px;height:160px;margin:auto;background:url("garden-steps.png") left center/300% 100% no-repeat}
 .gardenSteps article:nth-child(2) .stepArt{background-position:center}

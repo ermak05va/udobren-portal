@@ -25,7 +25,7 @@
 .service{min-height:78px;border-top:1px solid var(--color-ds-line);gap:13px}
 .service button{border-radius:var(--radius-ds-12);padding:0;min-height:52px}
 .saveStar{color:var(--blue);width:40px;margin-left:-7px}
-.openService{flex:1;text-align:left;font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);gap:10px}
+.openService{flex:1;text-align:left;font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);gap:10px}
 .service svg{flex-shrink:0}
 #feedback{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--color-ds-white);border-radius:var(--radius-ds-32);padding:8px 24px;white-space:nowrap}
 #feedback button{color:var(--lime);background:transparent}

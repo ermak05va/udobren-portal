@@ -32,11 +32,11 @@ const gardenDemo=(()=>{
  const tutorial=document.createElement('section');tutorial.className='gardenSteps';
  tutorial.innerHTML=`
  <article><div class="stepArt" aria-hidden="true"></div>
- <h3>Проявляй себя</h3><p>Выполняй задания и получай XP.</p></article>
+ <h3>Проявляй себя</h3><p>Выполняй задания, получай XP и поднимайся в рейтинге.</p></article>
  <article><div class="stepArt" aria-hidden="true"></div>
- <h3>Собирай достижения</h3><p>Завершай задания и получай растения за корпоративные достижения.</p></article>
+ <h3>Собирай достижения</h3><p>Закрывай блоки заданий и получай растения.</p></article>
  <article><div class="stepArt" aria-hidden="true"></div>
- <h3>Выращивай свой сад</h3><p>Поливай, удобряй и собирай урожай Добриков. Обменивай их на товары в магазине.</p></article>`;
+ <h3>Выращивай свой сад</h3><p>Поливай растения бесплатно каждый день. Собирай Добрики и обменивай их на товары.</p></article>`;
  const rule=document.createElement('p');rule.className='gardenRule';
  rule.textContent='';rule.hidden=true;
  guide.replaceChildren(guideHead,rule,tutorial,enterGuide);

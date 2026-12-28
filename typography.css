@@ -1,5 +1,5 @@
-/* Approved Paper typography — 2026-12-26. 8 semantic roles, 7 distinct signatures.
-   Values are the labeled scale in Paper. No extra text roles. */
+/* Paper typography — 2026-12-26; approved control-weight revision 2026-12-28.
+   8 semantic roles, 8 distinct signatures. No extra text roles. */
 :root {
   --font-ds-family: "Inter", system-ui;
   --type-ds-unit: 1px;
@@ -42,7 +42,7 @@
   /* Кнопки и подписи полей */
   --type-ds-control-size: 20;
   --type-ds-control-leading: 24;
-  --type-ds-control-weight: 600;
+  --type-ds-control-weight: 400;
   --type-ds-control-tracking: -0.02em;
   --text-ds-control: calc(var(--type-ds-control-size) * 1px);
   /* Метаданные */

@@ -222,7 +222,7 @@ h2 {
   font:var(--type-ds-control-font);letter-spacing:var(--type-ds-control-tracking);
 }
 .row strong {
-  font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);
+  font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);
 }
 .status {
   padding: 9px 12px;
@@ -508,7 +508,7 @@ button svg {
   
 }
 .grid .row strong {
-  font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);
+  font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);
 }
 .status {
   
@@ -680,7 +680,7 @@ button svg {
     padding: 0;
     min-height: calc(92 * var(--u));
     gap: 4px;
-    font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);
+    font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);
     border-color:var(--color-ds-line);
   }
   .grid .row strong {
@@ -708,7 +708,7 @@ button svg {
     height: calc(62 * var(--u));
   }
   .grid .widget-2 .row {
-    font:var(--type-ds-card-font);letter-spacing:var(--type-ds-card-tracking);
+    font:var(--type-ds-body-font);letter-spacing:var(--type-ds-body-tracking);
   }
   .widget-2 svg {
     width: calc(30 * var(--u));
