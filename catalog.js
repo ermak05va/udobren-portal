@@ -35,7 +35,7 @@ function toggleFav(i){
 let old=state.fav,was=old.includes(i);state.fav=was?old.filter(v=>v!==i):[...old,i];draw();renderCatalog();
 updateStars();
 if(!was)completeQuest(1);
-flashResult(was?'Удалено из избранного':'Добавлено в избранное')
+if(was||!window.radishTour?.onFavoriteSaved(services[i]))flashResult(was?'Удалено из избранного':'Добавлено в избранное')
 }
 query.oninput=renderCatalog;
 $('goSearch').onclick=()=>{renderCatalog();query.focus()};

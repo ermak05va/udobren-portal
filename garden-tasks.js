@@ -3,6 +3,7 @@
 (()=>{
  const G=gardenNode;
  const groups=[
+  // The new tour awards these same five quests for AI, search, a saved service, opening requests and entering the garden; no filter or home revisit.
   {title:'Освой портал',detail:'Знакомство с порталом',name:'Редиска',art:'task-radish.svg',ids:[3,2,1,0,6]},
   {title:'Улучшение портала',name:'Гусеница',art:'task-caterpillar.svg?v=34',ids:[11,12,14]},
   {title:'Забота о саде',name:'Боб',art:'task-bean.svg',ids:[15,16,17]},
